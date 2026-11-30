@@ -1,0 +1,268 @@
+{
+  "info": {
+    "name": "UniFECAF Flix API",
+    "description": "Coleção de testes da API de filmes (v1).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000/v1/controle-filmes"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Listar todos os filmes",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code é 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Resposta é JSON\", () => pm.response.to.be.json);",
+              "pm.test(\"Retorna 10 filmes\", () => pm.expect(pm.response.json().quantidade).to.eql(10));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/filme",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "filme"
+          ]
+        }
+      }
+    },
+    {
+      "name": "2. Buscar filme por ID (id=2)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code é 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Resposta é JSON\", () => pm.response.to.be.json);",
+              "pm.test(\"Filme é Matrix\", () => pm.expect(pm.response.json().filme.nome).to.eql(\"Matrix\"));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/filme/2",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "filme",
+            "2"
+          ]
+        }
+      }
+    },
+    {
+      "name": "3. Buscar filme por ID inexistente (id=999)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code é 404\", () => pm.response.to.have.status(404));",
+              "pm.test(\"Resposta é JSON\", () => pm.response.to.be.json);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/filme/999",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "filme",
+            "999"
+          ]
+        }
+      }
+    },
+    {
+      "name": "4. Buscar filme com ID inválido (abc)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code é 400\", () => pm.response.to.have.status(400));",
+              "pm.test(\"Resposta é JSON\", () => pm.response.to.be.json);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/filme/abc",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "filme",
+            "abc"
+          ]
+        }
+      }
+    },
+    {
+      "name": "5. Filtrar por nome (nome=matrix)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code é 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Resposta é JSON\", () => pm.response.to.be.json);",
+              "pm.test(\"Retorna 1 filme\", () => pm.expect(pm.response.json().quantidade).to.eql(1));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/filtro/filme?nome=matrix",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "filtro",
+            "filme"
+          ],
+          "query": [
+            {
+              "key": "nome",
+              "value": "matrix"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "6. Filtrar por trecho da sinopse (nome=favela)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code é 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Resposta é JSON\", () => pm.response.to.be.json);",
+              "pm.test(\"Encontra Cidade de Deus\", () => pm.expect(pm.response.json().filmes[0].nome).to.eql(\"Cidade de Deus\"));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/filtro/filme?nome=favela",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "filtro",
+            "filme"
+          ],
+          "query": [
+            {
+              "key": "nome",
+              "value": "favela"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "7. Filtrar sem resultados (nome=zzzz)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code é 404\", () => pm.response.to.have.status(404));",
+              "pm.test(\"Resposta é JSON\", () => pm.response.to.be.json);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/filtro/filme?nome=zzzz",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "filtro",
+            "filme"
+          ],
+          "query": [
+            {
+              "key": "nome",
+              "value": "zzzz"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "8. Filtrar sem informar nome",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code é 400\", () => pm.response.to.have.status(400));",
+              "pm.test(\"Resposta é JSON\", () => pm.response.to.be.json);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/filtro/filme",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "filtro",
+            "filme"
+          ]
+        }
+      }
+    }
+  ]
+}
